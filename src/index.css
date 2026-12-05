@@ -1,0 +1,125 @@
+@import '@fontsource/playfair-display/400.css';
+@import '@fontsource/playfair-display/500.css';
+@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
+@import '@fontsource/noto-sans-ethiopic/400.css';
+@import '@fontsource/noto-sans-ethiopic/600.css';
+@import '@fontsource/noto-sans-ethiopic/700.css';
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cream text-charcoal font-sans antialiased;
+}
+
+/* Ethiopic fonts for Amharic / Tigrinya / Afaan Oromo script content */
+.font-ethiopic,
+[lang='am'],
+[lang='ti'],
+[lang='om'] {
+  font-family: 'Noto Sans Ethiopic', 'Manrope', sans-serif;
+}
+
+/* Editorial serif for headings when ethiopic script present falls back gracefully */
+h1, h2, h3, .font-serif {
+  font-family: 'Playfair Display', 'Noto Serif Ethiopic', Georgia, serif;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 disabled:opacity-60 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-terracotta text-soft hover:bg-burnt shadow-card;
+  }
+  .btn-secondary {
+    @apply btn border border-charcoal/20 bg-soft text-charcoal hover:bg-ivory hover:border-copper;
+  }
+  .btn-outline {
+    @apply btn border border-terracotta/60 text-terracotta hover:bg-terracotta hover:text-soft;
+  }
+  .card {
+    @apply bg-soft rounded-3xl border border-line/70 shadow-card;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-soft px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta;
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-ink/70 mb-1.5;
+  }
+  .eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.3em] text-terracotta;
+  }
+  .section-title {
+    @apply font-serif text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.15] text-charcoal;
+  }
+}
+
+/* Leaflet theming to match palette */
+.leaflet-container {
+  font-family: 'Manrope', sans-serif;
+  border-radius: 1.5rem;
+  z-index: 0;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 1rem;
+  box-shadow: 0 18px 40px -28px rgba(36, 23, 25, 0.55);
+}
+.leaflet-popup-content {
+  margin: 12px 16px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.tila-marker {
+  background: transparent;
+  border: none;
+}
+.tila-marker svg {
+  display: block;
+  filter: drop-shadow(0 4px 6px rgba(36, 23, 25, 0.35));
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid #D65A24;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
